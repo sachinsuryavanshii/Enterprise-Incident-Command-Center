@@ -1,0 +1,44 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: dashboard-service
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 15000
+
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 15s
+    instances:
+      incidents:
+        timeout-duration: 15s
+      major-incidents:
+        timeout-duration: 15s
+      problems:
+        timeout-duration: 15s
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+icc:
+  security:
+    public-paths: /actuator/health,/v3/api-docs/**
+
+springdoc:
+  paths-to-exclude: /internal/**

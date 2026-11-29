@@ -1,0 +1,278 @@
+[
+  {
+    "group": "assignment",
+    "method": "PUT",
+    "path": "/api/assignment-rules/{id}",
+    "body": {
+      "teamId": 1
+    },
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "body": {
+      "username": "employee1",
+      "password": "Icc@Demo2026"
+    },
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "GET",
+    "path": "/api/users",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "GET",
+    "path": "/api/users/me",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "GET",
+    "path": "/api/teams",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "GET",
+    "path": "/api/assignment/audit",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "assignment",
+    "method": "GET",
+    "path": "/api/assignment-rules",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "dashboard",
+    "method": "GET",
+    "path": "/api/dashboard/trends",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "dashboard",
+    "method": "GET",
+    "path": "/api/dashboard/summary",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "GET",
+    "path": "/api/incidents",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents",
+    "body": {
+      "shortDescription": "Network down",
+      "description": "Floor 3 offline",
+      "category": "Network",
+      "impact": 1,
+      "urgency": 1
+    },
+    "status": 201
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents/{id}/resolve",
+    "body": {
+      "resolutionCode": "Fixed",
+      "resolutionNotes": "Restored connectivity"
+    },
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents/{id}/reassign",
+    "body": {
+      "teamId": 1
+    },
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents/{id}/comments",
+    "body": {
+      "type": "WORK_NOTE",
+      "body": "Investigating"
+    },
+    "status": 201
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents/{id}/close",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "POST",
+    "path": "/api/incidents/{id}/accept",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "GET",
+    "path": "/api/incidents/{id}",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "PATCH",
+    "path": "/api/incidents/{id}",
+    "body": {},
+    "status": 200
+  },
+  {
+    "group": "incident",
+    "method": "GET",
+    "path": "/api/incidents/audit",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "major-incident",
+    "method": "GET",
+    "path": "/api/major-incidents",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "major-incident",
+    "method": "POST",
+    "path": "/api/major-incidents",
+    "body": {
+      "incidentId": 1,
+      "summary": "Network outage",
+      "impactSummary": "Floor 3 offline"
+    },
+    "status": 201
+  },
+  {
+    "group": "major-incident",
+    "method": "POST",
+    "path": "/api/major-incidents/{id}/timeline",
+    "body": {
+      "text": "Example"
+    },
+    "status": 201
+  },
+  {
+    "group": "major-incident",
+    "method": "PATCH",
+    "path": "/api/major-incidents/{id}/status",
+    "body": {
+      "status": "DECLARED"
+    },
+    "status": 200
+  },
+  {
+    "group": "major-incident",
+    "method": "GET",
+    "path": "/api/major-incidents/{id}",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "major-incident",
+    "method": "GET",
+    "path": "/api/major-incidents/audit",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "PUT",
+    "path": "/api/problems/{id}/rca",
+    "body": {
+      "rootCause": "Switch failure",
+      "rootCauseCategory": "Hardware",
+      "workaround": "Replace switch"
+    },
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "GET",
+    "path": "/api/problems",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "POST",
+    "path": "/api/problems",
+    "body": {
+      "title": "Network failure",
+      "description": "Investigate outage",
+      "incidentIds": [
+        1
+      ]
+    },
+    "status": 201
+  },
+  {
+    "group": "rca",
+    "method": "POST",
+    "path": "/api/problems/{id}/actions",
+    "body": {
+      "description": "Example",
+      "ownerId": 1,
+      "dueDate": "Example"
+    },
+    "status": 201
+  },
+  {
+    "group": "rca",
+    "method": "PATCH",
+    "path": "/api/problems/{id}/status",
+    "body": {
+      "status": "DRAFT"
+    },
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "PATCH",
+    "path": "/api/problems/{id}/actions/{actionId}",
+    "body": {
+      "status": "OPEN"
+    },
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "GET",
+    "path": "/api/problems/{id}",
+    "body": null,
+    "status": 200
+  },
+  {
+    "group": "rca",
+    "method": "GET",
+    "path": "/api/problems/audit",
+    "body": null,
+    "status": 200
+  }
+]
